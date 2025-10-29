@@ -1,0 +1,190 @@
+/* login.css - Versión final y robusta para evitar la superposición */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+/* Reset y base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #f0f2f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* 💻 Contenedor principal */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  padding: 0 20px;
+  /* Mueve el contenedor principal hacia arriba para centrar la vista */
+  transform: translateY(-5%); 
+  position: relative; 
+  /* Asegura que el contenido se renderice en orden */
+  z-index: 1; 
+}
+
+/* 🏢 Sección de Logo (TIVIT) */
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Aumento significativo del margen para asegurar la separación */
+  margin-bottom: 50px; 
+  text-align: center;
+  position: relative;
+  z-index: 10; /* Prioridad alta para el logo */
+}
+
+/* Imagen del icono */
+.logo .icon img {
+  width: 65px;
+  height: 65px;
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+  margin-bottom: 10px;
+  /* Filtro del color azul de la marca TIVIT */
+  filter: brightness(0) saturate(100%) invert(26%) sepia(29%) saturate(1915%) hue-rotate(193deg) brightness(97%) contrast(93%);
+}
+
+.logo h1 {
+  font-size: 2.3em;
+  color: #334d7d;
+  margin: 0 0 5px 0;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.logo p {
+  font-size: 0.95em;
+  color: #6a7c93; 
+  margin: 0;
+  font-weight: 400;
+}
+
+/* 🔹 Caja de login */
+.login-box {
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 380px;
+  text-align: left;
+  position: relative;
+  z-index: 5; /* Asegura que la caja de login esté por encima de cualquier otro fondo */
+}
+
+.login-box h2 {
+  text-align: center;
+  /* MUY IMPORTANTE: Asegura que el margen superior sea 0 */
+  margin-top: 0; 
+  margin-bottom: 25px;
+  font-size: 1.6em;
+  color: #334d7d;
+  font-weight: 500;
+}
+
+label {
+  display: block;
+  font-size: 0.95em;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-group .icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 1.1em;
+  z-index: 2; 
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 15px 12px 40px;
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
+  font-size: 1em;
+  outline: none;
+  background-color: #f8f8f8;
+  transition: border-color 0.3s;
+  position: relative;
+  z-index: 1;
+}
+
+.input-group input:focus {
+  border-color: #334d7d;
+  background-color: #fff;
+}
+
+/* Botones */
+.btn-primary {
+  width: 100%;
+  padding: 13px;
+  background-color: #334d7d;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.05em;
+  font-weight: 500;
+  margin-top: 25px;
+  margin-bottom: 15px;
+  transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: #2b3e64;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 13px;
+  background-color: #fff;
+  color: #334d7d;
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
+  font-size: 1.05em;
+  font-weight: 500;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.btn-secondary:hover {
+  background-color: #f8f8f8;
+  border-color: #c9cbce;
+}
+
+
+/* --- Media Queries para Responsividad --- */
+
+@media (max-width: 480px) {
+  .container {
+    transform: translateY(-10%); 
+  }
+  
+  .logo {
+    margin-bottom: 40px;
+  }
+
+  .login-box {
+    padding: 25px;
+  }
+}

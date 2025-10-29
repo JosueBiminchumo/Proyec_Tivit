@@ -1,0 +1,330 @@
+/* Variables para colores (basados en la imagen) */
+:root {
+    --color-primary: #3f51b5; /* Azul que podría usarse para acentos */
+    --color-text-dark: #333;
+    --color-text-light: #666;
+    --color-background: #f4f6f9;
+    --color-border: #eee;
+    --color-hover-bg: #f0f0f0; /* Color para fondos al pasar el ratón */
+
+    /* Colores de Tags/Estados */
+    --tag-hardware: #f0e68c; 
+    --tag-software: #e0f7fa; 
+    --tag-red: #ffcdd2;     
+    --status-pendiente: #ffe0b2; 
+    --status-en-proceso: #bbdefb; 
+    --status-resuelto: #c8e6c9;  
+    --text-link: #3f51b5;
+    
+    /* Variable para el ancho del contenido y padding */
+    /* Ajustado para que el dashboard se vea más lleno, como en la imagen. */
+    --max-content-width: 1200px; /* Reducido de 1400px a 1200px */
+    --content-padding-x: 20px;   /* Reducido de 30px a 20px para menos espacio lateral */
+}
+
+/* Base global */
+.dashboard-container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fff; 
+    min-height: 100vh;
+}
+
+/* 1. Encabezado (Header) - Ocupa todo el ancho */
+.dashboard-header {
+    display: flex;
+    justify-content: center; /* Centra el contenido */
+    padding: 15px 0; 
+    border-bottom: 1px solid var(--color-border);
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Wrapper para limitar y centrar el contenido del header */
+.header-wrapper {
+    max-width: var(--max-content-width);
+    width: 100%;
+    padding: 0 var(--content-padding-x); /* Aplica el padding lateral */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--color-text-dark);
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-size: 0.95rem;
+}
+
+.nav-links span {
+    color: var(--color-text-light);
+    cursor: pointer;
+    padding: 5px 0;
+}
+
+.nav-item-active {
+    color: var(--color-text-dark) !important;
+    font-weight: 600;
+    border-bottom: 3px solid var(--color-primary); 
+}
+
+/* 2. Contenido Principal (Wrapper que limita el ancho de todo el dashboard) */
+.dashboard-content {
+    background-color: var(--color-background); 
+    padding-top: 30px; 
+    padding-bottom: 30px;
+    display: flex;
+    justify-content: center; /* Centra el wrapper interno */
+}
+
+/* Wrapper para limitar y centrar el contenido de la sección principal */
+.content-wrapper {
+    max-width: var(--max-content-width);
+    width: 100%;
+    padding: 0 var(--content-padding-x); 
+}
+
+/* --- Tarjetas de Estadísticas --- */
+.stats-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+/* Estilos para los íconos (contenedores) */
+.card-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px; 
+    margin-right: 15px;
+}
+
+/* Colores de los contenedores de iconos */
+.icon-total { 
+    background-color: #f7f9fc; 
+    color: #424242; 
+    border: 1px solid #e0e0e0; 
+}
+.icon-pending { 
+    background-color: #fff3e0; 
+    color: #ff9800; 
+}
+.icon-in-progress { 
+    background-color: #e3f2fd; 
+    color: #2196f3; 
+}
+.icon-resolved { 
+    background-color: #e8f5e9; 
+    color: #4caf50; 
+}
+
+/* Estilo para el carácter placeholder dentro del ícono */
+.icon-placeholder {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.icon-total .icon-placeholder {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+.card-value {
+    font-size: 2rem;
+    font-weight: 700;
+    display: block;
+}
+
+.card-label {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+}
+
+/* --- Acciones Rápidas y Gestión --- */
+
+.quick-actions-bar {
+    display: flex;
+    /* Ajuste para que "Acciones Rápidas" y los botones estén alineados */
+    justify-content: space-between; 
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0; /* Asegurarse de que no tenga padding interno que desalinee */
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text-dark);
+}
+
+.action-buttons button {
+    margin-left: 10px;
+    padding: 8px 15px;
+    border: 1px solid var(--color-border);
+    background-color: #fff;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    transition: background-color 0.2s ease; /* Transición suave al pasar el ratón */
+}
+
+.action-buttons button:hover {
+    background-color: var(--color-hover-bg);
+}
+
+
+/* Gestión de Tickets (Tabla) */
+.ticket-management-section {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+.tickets-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.tickets-table th {
+    text-align: left;
+    padding: 12px 15px;
+    color: var(--color-text-light);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.tickets-table td {
+    padding: 15px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: top;
+}
+
+.tickets-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Estilos de Usuario */
+.user-name {
+    display: block;
+    font-weight: 600;
+    color: var(--color-text-dark);
+}
+
+.user-email {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-link); 
+}
+
+/* Estilos de Tags y Estados */
+.tag {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Categorías */
+.category-hardware {
+    background-color: var(--tag-hardware);
+    color: #a0522d; 
+}
+
+.category-software {
+    background-color: var(--tag-software);
+    color: #00838f;
+}
+
+.category-red {
+    background-color: var(--tag-red);
+    color: #c62828;
+}
+
+.category-otro {
+    background-color: #e0e0e0;
+    color: var(--color-text-dark);
+}
+
+/* Estados */
+.status-pendiente {
+    background-color: var(--status-pendiente);
+    color: #ef6c00;
+}
+
+.status-en-proceso {
+    background-color: var(--status-en-proceso);
+    color: #1565c0;
+}
+
+.status-resuelto {
+    background-color: var(--status-resuelto);
+    color: #2e7d32;
+}
+
+/* Opciones (Botones) */
+.options-cell {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-option {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: opacity 0.2s ease;
+}
+
+.btn-option:hover {
+    opacity: 0.8;
+}
+
+.btn-in-process {
+    background-color: var(--status-en-proceso);
+    color: var(--text-link);
+}
+
+.btn-resolve {
+    background-color: var(--status-resuelto);
+    color: #2e7d32;
+}
+
+.completed-status-tag {
+    color: #2e7d32;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border: 1px solid var(--status-resuelto);
+    border-radius: 4px;
+    background-color: var(--status-resuelto);
+}
